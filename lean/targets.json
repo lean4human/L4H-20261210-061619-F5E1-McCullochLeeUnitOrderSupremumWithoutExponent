@@ -24,6 +24,30 @@
           "value": "若答案为是，则在固定一个 $k$ 后，可以找到有限不可解群使元素阶整除 $k$ 的比例任意接近一，而每个有限不可解群都有元素的阶不整除这个 $k$。"
         }
       },
+      "review": {
+        "boundary_cases": "A finite group has an identity and positive cardinality. The ratio is at most one. The open threshold interval suffices for supremum one without requiring a witness strictly above one. The paper treats k = 1 in Proposition 2.5(4), with supremum 1/60.",
+        "correspondence": {
+          "conclusion": "The same k supports a group of density strictly above each threshold and rules out every finite nonsolvable group having exponent dividing k.",
+          "correspondence": "The subtype counts the elements of the full group whose orders divide k. A bounded nonempty set of real proportions has supremum one exactly when every real r strictly between zero and one has a proportion above r. Exponent divisibility is equivalent to the universal element-order condition.",
+          "definitions": "Definition 2.1 uses the fraction of the elements whose orders divide k, evaluated on the full group, and takes its supremum over finite nonsolvable groups. The exponent of a finite group is the least common multiple of its element orders.",
+          "hypotheses": "The existential parameter k is a positive integer. Both group clauses range over finite nonsolvable groups. The real threshold r in the approximation clause satisfies 0 < r < 1.",
+          "reviewer": "site-review-H4A72JbfjXrzStfHcd92AfEunza6AOnBEyI9l7cyR_M",
+          "scope": "This is the unit-value special case from the second sentence. The first sentence concerns maximum attainment at arbitrary supremum values, and Question 6.1(5) concerns infinite monolithic families at a fixed positive threshold.",
+          "source_statement": "The second sentence of Question 6.1(4), arXiv:2602.19340v2, p. 29, asks whether one k has dividing-order supremum one while no finite nonsolvable group has exponent dividing k."
+        },
+        "dependencies": "Target.lean imports Mathlib for element order, natural cardinality, real division, and solvability. The source correspondence uses Definition 2.1 and the first line of the proof of Proposition 2.5. Theorem 1.3(3) and Proposition 2.5(2) explain related implications in the paper.",
+        "domains": "Lean uses a natural k with 0 < k, real-valued proportions, and group structures on Type with Finite and negated Group.IsSolvable. Every finite abstract group has a representative on a finite small carrier by transport of structure.",
+        "evidence": {
+          "audit_sha256": "df596110c601afac57fad7260519a7f3e6da62f728c8badb12e33670db9d51bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ced2cc3cc237bff827da26651e1b16b7600d7d41fc6a17f8103ccd5be07ba4c5"
+        },
+        "nonvacuity": "The finite nonsolvable group A_5 shows that the class of groups used in the supremum is nonempty. The admissible threshold r = 1/2 ensures that the approximation condition requires an actual finite nonsolvable group.",
+        "preparer": "site-publication-46d2a51dacae3b2261ff010c0551de15ae45c36f",
+        "reviewer": "site-review-H4A72JbfjXrzStfHcd92AfEunza6AOnBEyI9l7cyR_M",
+        "source_sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a",
+        "target_digest": "8e41aa97c95cca7cb6e5f8f4bb343ed7883177f0df597913003e06fbea218725"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "46d2a51dacae3b2261ff010c0551de15ae45c36f",
         "sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e41aa97c95cca7cb6e5f8f4bb343ed7883177f0df597913003e06fbea218725"
     }
   }
