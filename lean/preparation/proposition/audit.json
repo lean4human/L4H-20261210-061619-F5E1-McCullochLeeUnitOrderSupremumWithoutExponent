@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity condition excludes k = 0. Proposition 2.5(4) treats the boundary k = 1 and gives supremum 1/60.",
+      "clause": "positive-integer",
+      "conclusion": "A positive answer requires one k that satisfies the approximation and exclusion clauses simultaneously.",
+      "definitions": "A positive integer is represented by a natural number together with the condition 0 < k.",
+      "dependencies": "The binder uses Mathlib natural numbers and the standard strict ordering on natural numbers.",
+      "hypotheses": "The parameter remains fixed as the real thresholds and finite nonsolvable groups vary.",
+      "nonvacuity": "Positive natural numbers exist, and the two substantive conditions must still hold of the chosen number.",
+      "quantifiers": "The existential natural number k is bound once before the conjunction containing both group clauses.",
+      "scope_and_credit": "The existential parameter belongs to the second sentence of McCulloch and Lee’s Question 6.1(4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity makes the denominator positive, and the injection from the subtype gives a quotient at most one.",
+      "clause": "dividing-order-proportion",
+      "conclusion": "The Lean quotient computes the order-dividing proportion of the full group from Definition 2.1.",
+      "definitions": "The cardinality of elements satisfying orderOf g ∣ k is divided by Nat.card G after coercion to the reals.",
+      "dependencies": "Mathlib supplies orderOf, divisibility, Nat.card and the natural-number coercion to real numbers.",
+      "hypotheses": "The approximation clause explicitly supplies Finite G and excludes Group.IsSolvable G.",
+      "nonvacuity": "The group contains the identity of order one, which contributes to the numerator for every positive k.",
+      "quantifiers": "For each group G and fixed k, the subtype used by the numerator ranges over every element g of G.",
+      "scope_and_credit": "This is McCulloch and Lee’s Definition 2.1 with the subset taken to be the whole group G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio is at most one, so r = 1 is excluded. Positive r sufficiently near one suffice to test the supremum.",
+      "clause": "unit-supremum",
+      "conclusion": "The strict inequality r < ratio supplies the required group above the threshold and forces supremum one.",
+      "definitions": "A nonempty set of real proportions bounded above by one has supremum one exactly when each such r is exceeded.",
+      "dependencies": "The source uses Definition 2.1. The Lean expression uses Mathlib real numbers, group instances, finiteness and cardinalities.",
+      "hypotheses": "The range is all finite nonsolvable groups. Every finite group is isomorphic to one carried by a small finite type.",
+      "nonvacuity": "The group A_5 belongs to the class, and r = 1/2 belongs to the threshold interval.",
+      "quantifiers": "For every real r with 0 < r < 1, the clause chooses a finite nonsolvable group G, which may depend on r.",
+      "scope_and_credit": "This treats the value one asked for by McCulloch and Lee in the second sentence of Question 6.1(4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A group with a single element whose order fails to divide k gives a proper subtype and hence a strict ratio below one.",
+      "clause": "no-exponent-witness",
+      "conclusion": "The exclusion makes the dividing-order proportion strictly below one for every group in that class.",
+      "definitions": "An exponent witness is a group for which the order of every element divides the chosen integer.",
+      "dependencies": "The equivalence of ratio one and exponent divisibility appears in the proof of Proposition 2.5(1).",
+      "hypotheses": "Finiteness and nonsolvability occur inside the negated existential, keeping the same group class as the supremum.",
+      "nonvacuity": "The group A_5 has exponent 30, so the excluded class contains an exponent witness at k = 30.",
+      "quantifiers": "The negated existential ranges over all group structures on finite nonsolvable carriers at the already chosen k.",
+      "scope_and_credit": "The exponent-witness exclusion is the second condition in McCulloch and Lee’s Question 6.1(4) special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has order one and always passes the divisibility test. Attainment requires all elements to pass it.",
+      "clause": "exponent-divisibility",
+      "conclusion": "The display g^k = 1 and the Lean divisibility test on orderOf g express the same order condition on each element.",
+      "definitions": "The group exponent is the least common multiple of all element orders, so it divides k exactly when every order does.",
+      "dependencies": "The source exponent criterion and the standard equivalence of g^k = 1 with element-order divisibility justify the encoding.",
+      "hypotheses": "The standard finite-group definition applies because the surrounding clause explicitly requires Finite G.",
+      "nonvacuity": "Finite nonsolvable groups have finite positive exponents, so the all-orders condition is attainable for suitable parameters.",
+      "quantifiers": "The universal binder tests each element g of one candidate finite nonsolvable group, with k already fixed.",
+      "scope_and_credit": "This criterion is used in the proof of Proposition 2.5(1) by McCulloch and Lee to characterize proportion one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ced2cc3cc237bff827da26651e1b16b7600d7d41fc6a17f8103ccd5be07ba4c5",
+  "repository": "lean4human/L4H-20261210-061619-F5E1-McCullochLeeUnitOrderSupremumWithoutExponent",
+  "reviewer_operation": "site-review-H4A72JbfjXrzStfHcd92AfEunza6AOnBEyI9l7cyR_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement preserves the three parts of the second sentence of Question 6.1(4). It asks for a single positive integer k with dividing-order supremum one over all finite nonsolvable groups and excludes an exponent-dividing witness at that same k. The frozen assumptions and the cited Definition 2.1 identify the numerator and denominator. Line 6 of Target.lean fixes k before the real threshold and the group quantifiers. Lines 7 through 11 encode the supremum through strict approximation of its upper bound one, and lines 12 through 15 exclude each group with all element orders dividing k. Proposition 2.5(1) gives the exponent criterion used for the exclusion. These clauses cover the full unit-value subquestion, including the reason that density one is unattained.",
+  "source_digest": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a",
+  "target_id": "proposition"
+}

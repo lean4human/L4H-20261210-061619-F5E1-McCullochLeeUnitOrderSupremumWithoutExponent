@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $k$",
+      "id": "positive-integer",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ k : ℕ, 0 < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|},",
+      "id": "dividing-order-proportion",
+      "lean_fragment": "        Finite G ∧ ¬ Group.IsSolvable G ∧\n          r < (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varepsilon_k=\\sup\\{\\rho_k(G)\\colon G\\text{ is a finite nonsolvable group}\\}.\n$$\n\nThus $\\varepsilon_k=1$ means that for every real $r$ with $0<r<1$, some finite nonsolvable $G$ satisfies $\\rho_k(G)>r$.",
+      "id": "unit-supremum",
+      "lean_fragment": "    (∀ r : ℝ, 0 < r → r < 1 →\n      ∃ (G : Type) (groupG : Group G),\n        letI := groupG\n        Finite G ∧ ¬ Group.IsSolvable G ∧\n          r < (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "yet no finite nonsolvable group has exponent dividing $k$?",
+      "id": "no-exponent-witness",
+      "lean_fragment": "    ¬ (∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ g : G, orderOf g ∣ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $\\exp(G)$ is the least common multiple of the element orders of $G$, so $\\exp(G)\\mid k$ exactly when every $g\\in G$ satisfies $g^k=1$.",
+      "id": "exponent-divisibility",
+      "lean_fragment": "      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ g : G, orderOf g ∣ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46d2a51dacae3b2261ff010c0551de15ae45c36f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes one positive integer for both clauses. It represents supremum one by witnesses above every real threshold in the open unit interval and excludes any finite nonsolvable group whose element orders all divide that integer.",
+      "credit": "Ryan McCulloch and Lee Tae Young pose the existential question in the second sentence of Question 6.1(4), p. 29 of arXiv:2602.19340v2. Their Definition 2.1 specifies the dividing-order proportion and the proof of Proposition 2.5(1) identifies attainment at one with exponent divisibility.",
+      "motivation": "A supremum of one controls how close the proportions can come to one. Question 6.1(4) asks whether that supremum can occur at a fixed parameter while each finite nonsolvable group still contains an element whose order fails to divide the parameter.",
+      "statement": "Does there exist a positive integer $k$ such that $\\varepsilon_k=1$, yet no finite nonsolvable group has exponent dividing $k$?",
+      "title": "Can the order-dividing proportion approach one without reaching it? McCulloch and Lee, Question 6.1(4)"
+    },
+    "zh": {
+      "contribution": "Lean 目标先固定一个正整数，再要求每个零与一之间的实数阈值都有比例严格高于它的有限不可解群，同时排除全部元素阶均整除该整数的有限不可解群。",
+      "credit": "原题由 Ryan McCulloch 与 Lee Tae Young 在 arXiv:2602.19340v2 第 29 页问题 6.1(4) 的第二句提出。定义 2.1 给出整除阶比例，命题 2.5(1) 的证明将比例达到一与指数整除联系起来。",
+      "motivation": "比例的上确界等于一，意味着比例可以任意接近一。问题 6.1(4) 追问在同一个正整数参数下，是否可能每个有限不可解群仍有元素的阶不整除该参数。",
+      "statement": "是否存在正整数 $k$，使得 $\\varepsilon_k=1$，但没有任何有限不可解群的指数整除 $k$？",
+      "title": "整除阶比例能否趋近于一却始终小于一（McCulloch 与 Lee，问题 6.1(4)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061619-F5E1-McCullochLeeUnitOrderSupremumWithoutExponent",
+  "review_scope": {
+    "boundary_cases": "A finite group has an identity and positive cardinality. The ratio is at most one. The open threshold interval suffices for supremum one without requiring a witness strictly above one. The paper treats k = 1 in Proposition 2.5(4), with supremum 1/60.",
+    "correspondence": {
+      "conclusion": "The same k supports a group of density strictly above each threshold and rules out every finite nonsolvable group having exponent dividing k.",
+      "correspondence": "The subtype counts the elements of the full group whose orders divide k. A bounded nonempty set of real proportions has supremum one exactly when every real r strictly between zero and one has a proportion above r. Exponent divisibility is equivalent to the universal element-order condition.",
+      "definitions": "Definition 2.1 uses the fraction of the elements whose orders divide k, evaluated on the full group, and takes its supremum over finite nonsolvable groups. The exponent of a finite group is the least common multiple of its element orders.",
+      "hypotheses": "The existential parameter k is a positive integer. Both group clauses range over finite nonsolvable groups. The real threshold r in the approximation clause satisfies 0 < r < 1.",
+      "reviewer": "site-review-H4A72JbfjXrzStfHcd92AfEunza6AOnBEyI9l7cyR_M",
+      "scope": "This is the unit-value special case from the second sentence. The first sentence concerns maximum attainment at arbitrary supremum values, and Question 6.1(5) concerns infinite monolithic families at a fixed positive threshold.",
+      "source_statement": "The second sentence of Question 6.1(4), arXiv:2602.19340v2, p. 29, asks whether one k has dividing-order supremum one while no finite nonsolvable group has exponent dividing k."
+    },
+    "dependencies": "Target.lean imports Mathlib for element order, natural cardinality, real division, and solvability. The source correspondence uses Definition 2.1 and the first line of the proof of Proposition 2.5. Theorem 1.3(3) and Proposition 2.5(2) explain related implications in the paper.",
+    "domains": "Lean uses a natural k with 0 < k, real-valued proportions, and group structures on Type with Finite and negated Group.IsSolvable. Every finite abstract group has a representative on a finite small carrier by transport of structure.",
+    "nonvacuity": "The finite nonsolvable group A_5 shows that the class of groups used in the supremum is nonempty. The admissible threshold r = 1/2 ensures that the approximation condition requires an actual finite nonsolvable group.",
+    "preparer": "site-publication-46d2a51dacae3b2261ff010c0551de15ae45c36f",
+    "reviewer": "site-review-H4A72JbfjXrzStfHcd92AfEunza6AOnBEyI9l7cyR_M",
+    "source_sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a",
+    "target_digest": "8e41aa97c95cca7cb6e5f8f4bb343ed7883177f0df597913003e06fbea218725"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "arXiv:2602.19340v2, §6, Question 6.1(4), second sentence, printed and PDF p. 29.",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee pose this question in §6. The proof of Proposition 2.5(1) identifies $\\rho_k(G)=1$ with $\\exp(G)\\mid k$. Theorem 1.3(3) shows that an exponent witness forces the exact-order proportions to have supremum one as well. Proposition 2.5(2) proves that the exact-order and dividing-order suprema agree.",
+    "revision": "46d2a51dacae3b2261ff010c0551de15ae45c36f",
+    "sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a"
+  },
+  "source_digest": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a",
+  "sources": {
+    "README.md": {
+      "sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The dividing-order proportion approaches one at a fixed positive order bound,\n    and no finite nonsolvable group attains one at that bound. -/\ndef wishpool_target_prop : Prop :=\n  ∃ k : ℕ, 0 < k ∧\n    (∀ r : ℝ, 0 < r → r < 1 →\n      ∃ (G : Type) (groupG : Group G),\n        letI := groupG\n        Finite G ∧ ¬ Group.IsSolvable G ∧\n          r < (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)) ∧\n    ¬ (∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ g : G, orderOf g ∣ k)\n",
+    "state": "preparing",
+    "target_digest": "8e41aa97c95cca7cb6e5f8f4bb343ed7883177f0df597913003e06fbea218725"
+  },
+  "target_id": "proposition"
+}
