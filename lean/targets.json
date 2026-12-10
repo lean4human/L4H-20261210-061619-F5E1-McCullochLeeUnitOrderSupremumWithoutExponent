@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061619-F5E1-McCullochLeeUnitOrderSupremumWithoutExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $k$ such that $\\varepsilon_k=1$, yet no finite nonsolvable group has exponent dividing $k$?",
+          "title": "Can the order-dividing proportion approach one without reaching it? McCulloch and Lee, Question 6.1(4)",
+          "value": "A positive answer would show that at one fixed $k$, the proportion of elements whose orders divide $k$ can be made arbitrarily close to one in finite nonsolvable groups even though every such group has an element whose order fails to divide $k$."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $k$，使得 $\\varepsilon_k=1$，但没有任何有限不可解群的指数整除 $k$？",
+          "title": "整除阶比例能否趋近于一却始终小于一（McCulloch 与 Lee，问题 6.1(4)）",
+          "value": "若答案为是，则在固定一个 $k$ 后，可以找到有限不可解群使元素阶整除 $k$ 的比例任意接近一，而每个有限不可解群都有元素的阶不整除这个 $k$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan McCulloch",
+          "Lee Tae Young"
+        ],
+        "locator": "arXiv:2602.19340v2, §6, Question 6.1(4), second sentence, printed and PDF p. 29.",
+        "path": "README.md",
+        "prior_credit": "McCulloch and Lee pose this question in §6. The proof of Proposition 2.5(1) identifies $\\rho_k(G)=1$ with $\\exp(G)\\mid k$. Theorem 1.3(3) shows that an exponent witness forces the exact-order proportions to have supremum one as well. Proposition 2.5(2) proves that the exact-order and dividing-order suprema agree.",
+        "revision": "46d2a51dacae3b2261ff010c0551de15ae45c36f",
+        "sha256": "b7bea9aa1a46beaaa52bfb893bda674494ef4d5c159f3dfb7eb85031853c615a"
+      },
+      "state": "preparing",
+      "target_digest": "8e41aa97c95cca7cb6e5f8f4bb343ed7883177f0df597913003e06fbea218725"
+    }
+  }
 }
